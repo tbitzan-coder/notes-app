@@ -9,3 +9,59 @@
 .table-dialog .table-header-option{display:flex;align-items:center;gap:9px;font-weight:400}
 .table-dialog .table-header-option input{accent-color:var(--accent)}
 .table-dialog-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:8px}
+
+
+/* Master-password setup and unlock screen */
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f3f2ed;color:#292b29;box-sizing:border-box}
+.auth-card{width:min(100%,420px);box-sizing:border-box;padding:32px;border:1px solid #e3e1d9;border-radius:18px;background:#fff;box-shadow:0 16px 48px rgba(30,35,30,.08)}
+.auth-brand{display:flex;align-items:center;gap:10px;margin-bottom:28px;color:#456b54;font-size:18px}
+.auth-card h1{margin:0 0 10px;font-size:26px;line-height:1.2}
+.auth-card p{color:#62675f;line-height:1.55;font-size:14px}
+.auth-card form{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+.auth-card label{font-size:13px;font-weight:600;margin-top:5px}
+.auth-card input{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #d8d9d3;border-radius:9px;background:#fff;color:#252825;font:inherit;outline-offset:2px}
+.auth-card input:focus{border-color:#63866c}
+.auth-submit{width:100%;margin-top:12px;padding:12px 16px;border:0;border-radius:9px;background:#456b54;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.auth-submit:disabled{opacity:.55;cursor:not-allowed}
+.auth-card .auth-error{padding:10px 12px;border-radius:8px;background:#fff0ee;color:#a52e24}
+.auth-card .auth-warning{margin-top:20px;padding-top:14px;border-top:1px solid #ecece7;font-size:12px}
+.auth-credit{margin-top:24px;text-align:center;color:#969990;font-size:11px}
+
+
+/* Note renaming controls */
+.side-note-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+}
+.side-note-row .side-note {
+  flex: 1;
+  min-width: 0;
+}
+.side-note-rename {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted, #777);
+  background: transparent;
+  cursor: pointer;
+  opacity: .72;
+}
+.side-note-rename:hover,
+.side-note-rename:focus-visible {
+  opacity: 1;
+  background: var(--hover, rgba(127,127,127,.12));
+}
+@media (hover: hover) {
+  .side-note-rename { opacity: 0; }
+  .side-note-row:hover .side-note-rename,
+  .side-note-rename:focus-visible { opacity: 1; }
+}
