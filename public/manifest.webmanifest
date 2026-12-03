@@ -1,0 +1,11 @@
+{
+  "name": "Notes \u2014 Private Notes & Projects",
+  "short_name": "Notes",
+  "description": "Local-first notes and projects",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ea",
+  "theme_color": "#f5f2ea",
+  "icons": []
+}
