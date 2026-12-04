@@ -65,3 +65,15 @@
   .side-note-row:hover .side-note-rename,
   .side-note-rename:focus-visible { opacity: 1; }
 }
+
+/* High-priority usability patch */
+.table-dialog select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);min-height:42px}
+.tiptap .tableWrapper{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tiptap table{width:100%;min-width:max-content}
+.remember-box{display:grid;gap:8px;margin-top:8px;padding:12px;border:1px solid #e3e1d9;border-radius:10px;background:#f8f8f5}
+.remember-box .remember-option{display:flex;align-items:center;gap:9px;margin:0;color:#333a32;font-size:13px;font-weight:650}
+.remember-box .remember-option input{width:17px;height:17px;margin:0;accent-color:#456b54}
+.remember-box .remember-duration{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#555d54;font-size:12px}
+.remember-box .remember-duration select{width:auto;min-width:112px;padding:7px 9px;border:1px solid #d8d9d3;border-radius:7px;background:white;color:#252825}
+.remember-box p{margin:0;color:#73796f;font-size:11px;line-height:1.45}
+@media(max-width:480px){.auth-screen{padding:14px}.auth-card{padding:22px 18px}.table-dialog{max-height:90dvh;overflow-y:auto;padding:16px}.table-dialog-actions{gap:8px;flex-wrap:wrap}.table-dialog-actions .primary-btn{min-height:42px}.tiptap td,.tiptap th{padding:7px 8px}}

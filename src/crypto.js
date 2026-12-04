@@ -93,6 +93,20 @@ export async function createEncryptedRecord(data, password, language = 'en') {
   return { record, key, meta };
 }
 
+export async function decryptEncryptedRecordWithKey(record, key) {
+  if (!isEncryptedRecord(record) || record.kdf !== KDF || record.iterations !== ITERATIONS || !key) {
+    throw new Error('UNSUPPORTED_ENCRYPTED_FORMAT');
+  }
+  try {
+    const salt = fromBase64(record.salt), iv = fromBase64(record.iv), ciphertext = fromBase64(record.ciphertext);
+    if (salt.length !== 16 || iv.length !== 12 || ciphertext.length < 16 || ciphertext.length > MAX_CIPHERTEXT_BYTES) throw new Error('INVALID_ENCRYPTED_RECORD');
+    const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: AAD, tagLength: 128 }, key, ciphertext);
+    const data = JSON.parse(new TextDecoder().decode(plaintext));
+    if (!isValidAppData(data)) throw new Error('INVALID_APP_DATA');
+    return { data, key, meta: { salt: record.salt, language: record.language || 'en' } };
+  } catch { throw new Error('DECRYPT_FAILED'); }
+}
+
 export async function decryptEncryptedRecord(record, password) {
   if (!isEncryptedRecord(record) || record.kdf !== KDF || record.iterations !== ITERATIONS) {
     throw new Error('UNSUPPORTED_ENCRYPTED_FORMAT');
